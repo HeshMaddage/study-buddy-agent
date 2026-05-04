@@ -1,7 +1,8 @@
 from flask import Flask, request, jsonify, send_from_directory
 from agent import MemoryAgent, KnowledgeAgent, QueryProcessor, QueryRouter
-
 from PyPDF2 import PdfReader
+
+import json
 
 app = Flask(__name__, static_folder=".")
 
@@ -9,6 +10,28 @@ memory = MemoryAgent()
 knowledge = KnowledgeAgent()
 processor = QueryProcessor()
 router = QueryRouter()
+
+@app.route("/")
+def index():
+    return send_from_directory(".", "index.html")
+
+@app.route("/upload", methods=["POST"])
+def upload():
+    if "file" not in request.files:
+        return jsonify({"error": "No file provided"}), 400
+
+    f = request.files["file"]
+
+    if f.filename.endswith(".pdf"):
+        reader = PdfReader(f)
+        text = " ".join(page.extract_text() or "" for page in reader.pages)
+    else:
+        text = f.read().decode("utf-8")
+
+    memory.reset()
+    knowledge.load(text)
+
+    return jsonify({"success": True})
 
 @app.route("/chat", methods=["POST"])
 def chat():
