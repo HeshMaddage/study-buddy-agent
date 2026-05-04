@@ -1,0 +1,70 @@
+AI Agents and Multi-Agent Systems - Study Notes
+================================================
+
+## What is an AI Agent?
+
+An AI agent is a software system that perceives its environment, makes decisions, and takes actions to achieve specific goals. Unlike simple programs that follow fixed rules, agents can reason, plan, and adapt dynamically.
+
+The core properties of an AI agent include perception, decision-making, action, and memory. An agent perceives inputs from its environment through sensors or data feeds. It uses reasoning to decide what to do. It takes actions through tools like APIs or databases. Memory allows the agent to store and recall past interactions.
+
+## Types of Agents
+
+A simple reflex agent reacts directly to the current percept without memory. A model-based agent maintains an internal state to track history. A goal-based agent plans actions to reach a specific goal. A utility-based agent chooses actions that maximize a utility function. A learning agent improves its behavior over time through experience.
+
+## Memory in AI Agents
+
+Memory is one of the most important components of an intelligent agent. Without memory, an agent treats every interaction as entirely new, losing all context from previous exchanges. Memory allows agents to remember past interactions, avoid repeating work, and personalize responses based on user history.
+
+Short-term memory (working memory) stores information only for the current session. Long-term memory persists across sessions and can be implemented using databases or vector stores. Episodic memory records specific past events. Semantic memory stores general knowledge and facts.
+
+In Python, a simple memory agent can be implemented using a dictionary where keys are topics and values are stored data. The store() method saves data and the recall() method retrieves it.
+
+## Tool Use in Agents
+
+Agents become much more powerful when they can use external tools. Tool use means the agent can call external APIs, run code, query databases, or search the web. The agent decides when to use a tool based on the query type.
+
+Examples of tools include weather APIs that return real-time weather data, search engines that retrieve current information, calculator tools that perform arithmetic, and database tools that query structured data.
+
+The key skill for tool use is routing: determining which tool is appropriate for a given query. This is typically done using keyword matching, a classifier model, or a language model.
+
+## Multi-Agent Systems (MAS)
+
+A multi-agent system consists of multiple specialized agents working together. Each agent is an expert in its own domain. A router or orchestrator decides which agent should handle each query.
+
+The advantages of multi-agent systems include modularity, where each agent can be developed and tested independently. Specialization allows each agent to be optimized for its specific task. Scalability means new agents can be added without redesigning the whole system. Parallelism allows multiple agents to work simultaneously on different parts of a problem.
+
+A typical multi-agent architecture includes a query router that classifies incoming queries, specialized agents that each handle a specific type of task, a memory agent shared across all agents, and an orchestrator that coordinates responses.
+
+## TF-IDF and Cosine Similarity
+
+TF-IDF stands for Term Frequency-Inverse Document Frequency. It is a numerical statistic that reflects how important a word is to a document in a collection. TF measures how frequently a term appears in a document. IDF measures how rare the term is across all documents. Words that appear often in one document but rarely in others get high TF-IDF scores.
+
+Cosine similarity is a metric used to measure how similar two vectors are. It calculates the cosine of the angle between two vectors. A cosine similarity of 1 means the vectors are identical in direction. A value of 0 means they are completely unrelated. Cosine similarity is used in information retrieval to compare a query vector with document vectors and find the most relevant match.
+
+In the DailyDishAgent from the course, TF-IDF is used to convert FAQ questions into vectors. When a user asks a question, it is also converted to a vector and compared against all FAQ vectors using cosine similarity. The FAQ with the highest similarity score is returned as the answer.
+
+## Query Routing
+
+Query routing is the process of directing a user's question to the most appropriate agent or handler. Simple routing uses keyword matching: if the query contains words like "weather" or "temperature", it is routed to the WeatherAgent. More advanced routing uses a language model to classify the intent of the query.
+
+Good routing design should be exhaustive (every query goes somewhere), mutually exclusive (only one agent handles each query), and have a fallback for unrecognized queries.
+
+## RAG: Retrieval-Augmented Generation
+
+RAG stands for Retrieval-Augmented Generation. It is a technique that combines information retrieval with language model generation. Instead of relying solely on what a language model has memorized during training, RAG retrieves relevant documents from an external knowledge base and provides them as context to the model.
+
+RAG is especially useful when you need up-to-date information, domain-specific knowledge, or answers grounded in specific documents. The retrieval step is often done using vector similarity search, where documents are embedded as vectors and the most similar ones are retrieved for a given query.
+
+## Prompt Engineering
+
+Prompt engineering is the practice of designing input instructions (prompts) to guide a language model's output. A good prompt is clear, specific, and provides examples when needed. The system prompt sets the overall behavior and persona of the agent. The user prompt contains the actual question or instruction.
+
+Chain-of-thought prompting asks the model to reason step by step before giving a final answer. Few-shot prompting provides examples of the expected input-output format inside the prompt. Zero-shot prompting relies on the model's training without examples.
+
+## Evaluation of Agents
+
+Evaluating an AI agent is challenging because agent behavior is often non-deterministic. Common evaluation metrics include task completion rate, response accuracy, response latency, and user satisfaction. For knowledge retrieval agents, precision and recall are important metrics. Precision measures how often the retrieved answer is correct. Recall measures how often the correct answer is retrieved at all.
+
+## Summary
+
+AI agents combine perception, memory, reasoning, and action to complete tasks intelligently. Multi-agent systems allow specialized agents to collaborate. TF-IDF and cosine similarity are foundational techniques for knowledge retrieval. Query routing ensures the right agent handles each question. RAG extends agents with up-to-date external knowledge. Prompt engineering shapes how language models respond within agent pipelines.
